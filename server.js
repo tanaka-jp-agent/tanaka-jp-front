@@ -59,4 +59,12 @@ wss.on("connection", (ws) => {
   ws.on("close", cleanup);
   ws.on("error", cleanup);
 });
-server.listen(PORT, () => console.log("listening on", PORT));
+if (require.main === module) {
+  server.listen(PORT, () => console.log("listening on", PORT));
+}
+
+
+
+
+module.exports = server;
+
